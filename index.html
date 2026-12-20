@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff1f4">
+<title>心動默契｜情侶默契測試</title>
+<style>
+:root{--pink:#e87591;--deep:#a83d60;--ink:#543743;--muted:#987d87;--bg:#fff7f8;--line:#f4dce3;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 5%,#ffe4eb 0,transparent 30%),radial-gradient(circle at 95% 30%,#ffeaf0 0,transparent 25%),var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;color:var(--ink);min-height:100vh}
+.wrap{width:min(100% - 28px,620px);margin:0 auto;padding:28px 0 48px}.top{text-align:center;margin:10px 0 22px}.logo{display:inline-flex;align-items:center;gap:8px;color:var(--deep);font-size:13px;letter-spacing:3px;font-weight:800}.heart{font-size:19px}.hero{background:linear-gradient(145deg,#ffe4eb,#fff0f3 60%,#fff);border:1px solid #f7d8e1;border-radius:28px;padding:30px 22px;text-align:center;box-shadow:0 16px 40px #c85b7712;position:relative;overflow:hidden}.hero:before,.hero:after{content:"♡";position:absolute;color:#f3b9c8;font-size:60px;opacity:.45}.hero:before{left:16px;top:6px}.hero:after{right:20px;bottom:-6px}.eyebrow{font-size:12px;letter-spacing:2px;color:#bd7187;font-weight:700}.hero h1{font-size:clamp(32px,8vw,46px);line-height:1.18;margin:12px 0;color:#9e3e5d;letter-spacing:1px}.hero p{margin:0;color:#966b7b;line-height:1.8;font-size:14px}.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0 0}.chip{background:#ffffffb8;border:1px solid #f2d1dc;border-radius:99px;padding:7px 12px;font-size:12px;color:#a65c74}
+.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;margin-top:16px;box-shadow:0 12px 32px #a83d600b}.panel h2{font-size:19px;margin:0 0 8px;color:#8f3e59}.sub{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 18px}.field label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}.field input{width:100%;border:1px solid #efd5dd;border-radius:13px;padding:13px 14px;font:inherit;outline:none;color:var(--ink);background:#fffafb}.field input:focus{border-color:var(--pink);box-shadow:0 0 0 3px #e875911c}
+.btn{border:0;border-radius:14px;padding:14px 18px;background:linear-gradient(135deg,#ec8aa2,#d95e81);color:white;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 18px #d95e8130;transition:.15s}.btn:active{transform:scale(.98)}.btn.secondary{background:#fff0f4;color:#a84c68;box-shadow:none;border:1px solid #f1cfda}.btn.full{width:100%;margin-top:18px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.progressrow{display:flex;justify-content:space-between;font-size:12px;color:#a47786;margin-bottom:9px}.bar{height:7px;background:#f9e7ec;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#f3a6b8,#d95e81);width:0;transition:.2s}
+.qnum{font-size:12px;color:#c16b85;font-weight:800;letter-spacing:1px}.question{font-size:22px;line-height:1.45;margin:10px 0 18px;color:#693d4d}.options{display:grid;gap:10px}.option{width:100%;text-align:left;border:1px solid #f0dce2;background:#fffafb;border-radius:15px;padding:14px 15px;color:#654653;font:inherit;cursor:pointer;display:flex;gap:11px;align-items:center;line-height:1.45}.option .dot{width:21px;height:21px;border:1.5px solid #e5b9c7;border-radius:50%;flex:none}.option.selected{border-color:#e27c98;background:#fff0f4;color:#a13f5d;box-shadow:0 0 0 2px #e27c9818}.option.selected .dot{border:6px solid #df718e}
+.actions{display:flex;gap:10px;margin-top:20px}.actions .btn{flex:1}.hidden{display:none!important}
+.result{text-align:center}.score{width:174px;height:174px;border-radius:50%;margin:18px auto 14px;background:conic-gradient(#e87591 var(--score),#fae8ed 0);display:grid;place-items:center;position:relative}.score:before{content:"";position:absolute;inset:11px;background:white;border-radius:50%}.scoreinner{position:relative}.scorebig{font-size:43px;font-weight:900;color:#a83d60;line-height:1}.scorelabel{font-size:12px;color:#a47786;margin-top:5px}.result h2{font-size:25px;color:#963d5a;margin:8px 0}.result p{color:#8d6e7b;line-height:1.8;font-size:14px}.resultbox{background:#fff4f6;border-radius:17px;padding:16px;text-align:left;margin-top:16px}.resultbox strong{display:block;color:#a24764;margin-bottom:7px}.resultbox p{margin:0}.answers{margin-top:16px;text-align:left}.answerline{padding:11px 0;border-bottom:1px solid #f6e7eb;font-size:13px;line-height:1.6}.answerline b{color:#9d4963}.tag{display:inline-block;background:#ffe8ee;color:#a64c68;padding:4px 9px;border-radius:99px;font-size:11px;margin-left:6px}
+.notice{font-size:12px;color:#a17d89;line-height:1.7;text-align:center;margin:16px 6px}.footer{text-align:center;color:#bd9aa5;font-size:11px;margin-top:20px}
+@media(min-width:600px){.wrap{padding-top:42px}.panel{padding:28px}.hero{padding:38px 30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="logo"><span class="heart">♡</span> LOVE MATCH <span class="heart">♡</span></div></div>
+ <section id="home">
+  <div class="hero"><div class="eyebrow">A LITTLE TEST FOR TWO</div><h1>我們有多<br>心有靈犀？</h1><p>10 道關於日常與愛的小問題<br>看看你們的默契，藏在哪些細節裡。</p><div class="chips"><span class="chip">♡ 兩人分開作答</span><span class="chip">♡ 即時比對</span><span class="chip">♡ 約 3 分鐘</span></div></div>
+  <div class="panel"><h2>💗 開始你們的默契測試</h2><p class="sub">先由其中一人作答，完成後把專屬邀請連結傳給另一半。對方答完，就能看到你們的默契結果。</p>
+   <div class="field"><label for="nameA">你的暱稱</label><input id="nameA" maxlength="16" placeholder="例如：小熊" autocomplete="off"></div>
+   <button class="btn full" id="startA">開始作答 →</button>
+   <p class="notice">小提醒：這是趣味測驗，不是愛情的標準答案。答案只會放在邀請連結中，不會上傳到網站伺服器。</p>
+  </div>
+ </section>
+ <section id="quiz" class="panel hidden">
+  <div class="progressrow"><span id="progressText">第 1 / 10 題</span><span id="progressPct">10%</span></div><div class="bar"><span id="progressBar"></span></div>
+  <div style="margin-top:24px"><div class="qnum" id="qnum">QUESTION 01</div><div class="question" id="question"></div><div class="options" id="options"></div></div>
+  <div class="actions"><button class="btn secondary" id="prev">上一題</button><button class="btn" id="next" disabled>下一題</button></div>
+ </section>
+ <section id="invite" class="panel hidden result">
+  <div style="font-size:38px">💌</div><h2>第一份答案，收藏好了！</h2><p id="inviteCopy">現在把邀請連結傳給另一半，等對方完成 10 題，就能揭曉你們的默契。</p>
+  <button class="btn full" id="copyLink">複製專屬邀請連結</button><button class="btn secondary full" id="shareLink">分享給另一半</button>
+  <p class="notice">連結包含你的作答結果。請只分享給想一起測試的人。</p>
+ </section>
+ <section id="partner" class="panel hidden">
+  <h2>💞 換你來回答</h2><p class="sub" id="partnerIntro">另一半已經完成作答，現在請你憑直覺回答相同的 10 題。</p>
+  <div class="field"><label for="nameB">你的暱稱</label><input id="nameB" maxlength="16" placeholder="例如：小兔" autocomplete="off"></div>
+  <button class="btn full" id="startB">我準備好了，開始答題 →</button>
+ </section>
+ <section id="result" class="panel hidden result">
+  <div class="eyebrow">YOUR LOVE MATCH</div><div class="score" id="scoreCircle"><div class="scoreinner"><div class="scorebig" id="score">0%</div><div class="scorelabel">默契指數</div></div></div>
+  <h2 id="resultTitle">你們很有默契！</h2><p id="resultDesc"></p>
+  <div class="resultbox"><strong>💗 你們的默契小解析</strong><p id="analysis"></p></div>
+  <div class="answers" id="answerDetails"></div>
+  <button class="btn full" id="restart">再玩一次</button><button class="btn secondary full" id="copyResult">複製結果文案</button>
+  <p class="notice">默契不是每題都一樣，而是願意理解彼此的不同。♡</p>
+ </section>
+ <div class="footer">MADE WITH LOVE · 心動默契</div>
+</div>
+<script>
+const qs=[
+ ["如果週末突然多出半天空檔，你最想和另一半？",["在家耍廢、一起追劇","出門吃美食、逛逛走走","安排小旅行或特別行程","各做各的，舒服陪伴就好"]],
+ ["心情不好的時候，你最希望另一半怎麼做？",["先抱抱我、給我安慰","耐心聽我說，不急著給建議","陪我轉換心情、做點有趣的事","給我一點空間，等我整理好"]],
+ ["你覺得最有儀式感的約會是？",["一起吃一頓喜歡的料理","散步聊天，看夕陽或夜景","精心安排驚喜或小禮物","在家做飯、看電影也很棒"]],
+ ["如果兩個人意見不一樣，你通常會？",["先冷靜一下，再好好溝通","當下說出想法，一起找答案","先讓對方開心，之後再聊","需要一點時間想清楚再談"]],
+ ["你最喜歡另一半表達愛的方式是？",["直接說愛我、常常稱讚我","主動陪伴，把時間留給我","記得小細節，默默照顧我","牽手、擁抱等親密互動"]],
+ ["理想中的訊息頻率是？",["有空就聊，分享生活大小事","早安晚安，每天固定聯絡","不用一直聊，有重要的再說","想到對方就傳，不用有壓力"]],
+ ["如果收到一份小驚喜，你最期待？",["手寫卡片或暖心訊息","對方記得我隨口提過的東西","突然出現的約會安排","一個大大的擁抱和親吻"]],
+ ["一起吃飯時，你比較在意？",["吃什麼好吃最重要","聊天互動、有沒有陪伴感","氣氛舒服，慢慢享受","都可以，對方開心就好"]],
+ ["你希望一年後的你們？",["更了解彼此，溝通更順暢","一起完成一件有意義的事","留下很多旅行和約會回憶","依然自在，像戀人也是好友"]],
+ ["對你來說，最浪漫的一句話是？",["「有你在，我就安心。」","「我有把你放在心上。」","「以後的計畫都有你。」","「做自己就好，我喜歡你。」"]]
+];
+const $=id=>document.getElementById(id);
+let answers=Array(10).fill(-1), idx=0, role="A", firstName="", firstAnswers=[], encodedInvite="";
+function show(id){["home","quiz","invite","partner","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"})}
+function renderQ(){let q=qs[idx];$("qnum").textContent=`QUESTION ${String(idx+1).padStart(2,"0")}`;$("question").textContent=q[0];$("options").innerHTML="";
+ q[1].forEach((v,i)=>{let b=document.createElement("button");b.className="option"+(answers[idx]===i?" selected":"");b.innerHTML=`<span class="dot"></span><span>${v}</span>`;b.onclick=()=>{answers[idx]=i;renderQ()};$("options").appendChild(b)});
+ $("progressText").textContent=`第 ${idx+1} / 10 題`;$("progressPct").textContent=`${Math.round((idx+1)/10*100)}%`;$("progressBar").style.width=`${(idx+1)*10}%`;
+ $("prev").disabled=idx===0;$("next").textContent=idx===9?"完成作答":"下一題";$("next").disabled=answers[idx]===-1;
+}
+function encode(obj){return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function decode(s){return JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))))}
+function makeInvite(){let payload={n:firstName,a:firstAnswers,v:1};let url=location.href.split("#")[0]+"#invite="+encode(payload);encodedInvite=url}
+function safeText(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("startA").onclick=()=>{firstName=$("nameA").value.trim()||"戀人 A";role="A";answers=Array(10).fill(-1);idx=0;renderQ();show("quiz")};
+$("startB").onclick=()=>{role="B";answers=Array(10).fill(-1);idx=0;renderQ();show("quiz")};
+$("next").onclick=()=>{if(answers[idx]<0)return;if(idx<9){idx++;renderQ()}else if(role==="A"){firstAnswers=[...answers];makeInvite();$("inviteCopy").textContent=`${firstName} 已經完成作答！把邀請連結傳給另一半，看看你們有多心有靈犀。`;show("invite")}else{showResult()}};
+$("prev").onclick=()=>{if(idx>0){idx--;renderQ()}};
+$("copyLink").onclick=async()=>{try{await navigator.clipboard.writeText(encodedInvite);$("copyLink").textContent="已複製！傳給另一半吧 ♡"}catch(e){prompt("請複製這個邀請連結：",encodedInvite)}};
+$("shareLink").onclick=async()=>{if(navigator.share){try{await navigator.share({title:"我們來測測情侶默契吧！",text:"我答完了，換你來挑戰 ♡",url:encodedInvite})}catch(e){}}else{$("copyLink").click()}};
+function showResult(){let nameB=$("nameB").value.trim()||"戀人 B",match=answers.filter((a,i)=>a===firstAnswers[i]).length,score=match*10;
+ $("score").textContent=score+"%";$("scoreCircle").style.setProperty("--score",score+"%");let title,desc,analysis;
+ if(score>=90){title="根本是天選靈魂伴侶！";desc="你們的想法像是自帶同步功能，很多小事都能自然地想到一起。";analysis="你們在不少生活選擇上有相近的節奏，這份熟悉感很珍貴。別忘了持續創造新回憶，也給彼此保留驚喜。"}
+ else if(score>=70){title="默契滿滿，甜度超標！";desc="你們有不少相同頻率，也懂得在日常裡接住對方。";analysis="你們有很好的共同點，也有一些值得探索的小差異。多聊聊彼此為什麼這樣選，會發現更多可愛的地方。"}
+ else if(score>=50){title="互補型戀人，越懂越甜！";desc="你們不一定每次都想到一起，但不同的視角也能讓關係更有趣。";analysis="答案不同不代表不適合，而是提醒你們多一點好奇、少一點猜測。把彼此的選擇當成認識對方的新線索。"}
+ else{title="兩個小宇宙，正在靠近！";desc="你們可能有不同的習慣和期待，正好有很多新鮮事可以互相認識。";analysis="別急著追求相同答案。願意聽懂彼此、尊重不同，就是很重要的默契。從一個小問題開始，好好交換想法吧。"}
+ $("resultTitle").textContent=title;$("resultDesc").textContent=`${safeText(firstName)} × ${safeText(nameB)}｜10 題中有 ${match} 題選擇相同。`; $("analysis").textContent=analysis;
+ $("answerDetails").innerHTML="<h3 style='font-size:15px;color:#94445f'>你們的答案對照</h3>"+qs.map((q,i)=>`<div class="answerline"><b>${i+1}. ${q[0]}</b><div>你：${q[1][firstAnswers[i]]} <span class="tag">${firstAnswers[i]===answers[i]?"相同 ♡":"不同也可愛"}</span></div><div>對方：${q[1][answers[i]]}</div></div>`).join("");
+ window._resultText=`${firstName} × ${nameB} 的情侶默契測試結果：${score}%！${title} 一起來測測你們的默契 ♡`;
+ history.replaceState(null,"",location.href.split("#")[0]);show("result")}
+$("restart").onclick=()=>{history.replaceState(null,"",location.href.split("#")[0]);answers=Array(10).fill(-1);firstAnswers=[];show("home")};
+$("copyResult").onclick=async()=>{try{await navigator.clipboard.writeText(window._resultText);$("copyResult").textContent="已複製結果 ♡"}catch(e){prompt("複製你的測試結果：",window._resultText)}};
+function init(){let hash=location.hash;if(hash.startsWith("#invite=")){try{let data=decode(hash.slice(8));if(data.v===1&&Array.isArray(data.a)&&data.a.length===10){firstName=data.n||"戀人 A";firstAnswers=data.a; $("partnerIntro").textContent=`${firstName} 已經完成 10 題，現在請你憑直覺回答相同的問題。`;show("partner");return}}catch(e){}}
+ show("home")}
+init();
+</script>
+</body></html>
