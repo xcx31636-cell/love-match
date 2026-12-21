@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="10 道趣味題目，測出你的 NBA 球星人格！">
+<title>球星人格｜你是哪位籃球明星？</title>
+<style>
+:root{--bg:#0c1422;--panel:#152238;--panel2:#1b2b43;--orange:#ff9d42;--gold:#ffd18b;--ink:#f4f6fb;--muted:#aab7ca;--line:#2b3c55;--green:#8ed9c2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;background:radial-gradient(ellipse at 50% -10%,#253b5b 0,transparent 48%),linear-gradient(160deg,#0c1422,#111d30 55%,#0b1421)}
+button{font:inherit}.wrap{width:min(100% - 28px,660px);margin:auto;padding:26px 0 44px}.top{text-align:center;margin:4px 0 20px}.brand{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:900}.ball{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#172033;font-size:16px;letter-spacing:0}
+.hero{position:relative;overflow:hidden;text-align:center;border:1px solid #3b4c64;border-radius:28px;padding:34px 20px 28px;background:linear-gradient(145deg,#263b58 0%,#172840 52%,#152238 100%);box-shadow:0 22px 60px #0005}
+.hero:before{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff12;border-radius:50%;right:-95px;top:-110px;box-shadow:0 0 0 22px #ffffff08,0 0 0 46px #ffffff05}.hero:after{content:"🏀";position:absolute;font-size:100px;opacity:.09;left:-18px;bottom:-36px;transform:rotate(-22deg)}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:800}.hero h1{position:relative;font-size:clamp(34px,8vw,52px);line-height:1.15;margin:15px 0 12px;font-weight:950;letter-spacing:1px}.hero h1 em{font-style:normal;color:var(--orange)}.hero p{position:relative;margin:0;color:#c1cbd9;font-size:14px;line-height:1.85}.chips{position:relative;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:21px}.chip{padding:7px 11px;border-radius:99px;background:#ffffff10;border:1px solid #ffffff18;color:#e0e7f1;font-size:11px}
+.panel{background:linear-gradient(160deg,#1a2a41,#142238);border:1px solid var(--line);border-radius:23px;padding:22px;margin-top:15px;box-shadow:0 14px 35px #0002}.panel h2{font-size:19px;margin:0 0 8px}.sub{font-size:13px;color:var(--muted);line-height:1.75;margin:0 0 18px}.btn{border:0;border-radius:14px;padding:14px 18px;background:linear-gradient(135deg,#ffb45e,#ff8d35);color:#1b2637;font-weight:900;cursor:pointer;box-shadow:0 8px 22px #ff96352b;transition:transform .15s}.btn:active{transform:scale(.98)}.btn.secondary{background:#24364f;color:#e7edf7;border:1px solid #3a4d68;box-shadow:none}.btn.full{width:100%;margin-top:14px}.btn:disabled{opacity:.4;cursor:not-allowed}
+.introline{display:flex;align-items:center;gap:12px;margin:18px 0 4px}.introicon{width:44px;height:44px;border-radius:14px;background:#ff9d4220;display:grid;place-items:center;font-size:23px}.introline strong{display:block;font-size:14px}.introline small{color:var(--muted);font-size:12px}
+.progressrow{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:9px}.bar{height:7px;background:#2b3d55;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd18b,#ff8e36);transition:width .2s}
+.qnum{font-size:11px;color:var(--orange);font-weight:900;letter-spacing:2px;margin-top:25px}.question{font-size:22px;line-height:1.5;font-weight:850;margin:9px 0 19px}.options{display:grid;gap:10px}.option{width:100%;text-align:left;display:flex;align-items:center;gap:12px;border:1px solid #354861;background:#1a2b42;color:#e8edf5;border-radius:15px;padding:14px 14px;cursor:pointer;line-height:1.5;font-size:14px;transition:.15s}.option .dot{width:22px;height:22px;border:1.5px solid #71839a;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;color:transparent}.option.selected{border-color:var(--orange);background:#ff9d4215;color:#fff;box-shadow:0 0 0 2px #ff9d4214}.option.selected .dot{border-color:var(--orange);background:var(--orange);color:#1a2637}
+.actions{display:flex;gap:10px;margin-top:20px}.actions .btn{flex:1}.hidden{display:none!important}.notice{font-size:11px;color:#8f9db1;line-height:1.7;text-align:center;margin:15px 5px 0}
+.result{text-align:center}.resultcard{position:relative;overflow:hidden;border-radius:22px;padding:26px 20px;background:linear-gradient(145deg,#31445e,#1b2d46 55%,#17263b);border:1px solid #52627a;margin:18px 0}.resultcard:after{content:"🏀";position:absolute;right:-13px;bottom:-30px;font-size:130px;opacity:.1;transform:rotate(-20deg)}.result-kicker{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:900}.avatar{width:94px;height:94px;border-radius:50%;display:grid;place-items:center;margin:14px auto 12px;background:linear-gradient(145deg,#ffc477,#f47f31);font-size:48px;box-shadow:0 10px 30px #0004;border:4px solid #ffffff22}.playername{font-size:31px;font-weight:950;line-height:1.2;margin:4px 0}.archetype{display:inline-block;margin:10px auto 0;padding:7px 13px;border-radius:99px;background:#ffffff15;color:#ffcb8a;font-size:12px;font-weight:800}.quote{position:relative;font-size:15px;line-height:1.8;color:#e5eaf2;margin:17px auto 4px;max-width:430px}.resultdesc{font-size:13px;line-height:1.85;color:#c4cfdd;margin:12px 0 0}.traits{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:16px}.trait{font-size:11px;border:1px solid #ffffff28;padding:6px 10px;border-radius:99px;color:#f2d7b5}.resultbox{text-align:left;background:#111d2e;border:1px solid #2c3e56;border-radius:16px;padding:16px;margin-top:14px}.resultbox strong{display:block;color:var(--gold);font-size:13px;margin-bottom:7px}.resultbox p{font-size:13px;color:#c2ccda;line-height:1.8;margin:0}.result h2{font-size:22px;margin:10px 0;color:#fff}.footer{text-align:center;color:#73839a;font-size:10px;letter-spacing:1px;margin-top:22px}
+@media(min-width:600px){.wrap{padding-top:38px}.hero{padding:42px 30px 34px}.panel{padding:28px}.resultcard{padding:32px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><span class="ball">🏀</span> COURT PERSONA</div></header>
+<section id="home">
+ <div class="hero"><div class="eyebrow">BASKETBALL STAR PERSONALITY TEST</div><h1>你是哪位<br><em>籃球明星？</em></h1><p>10 道直覺選擇題，解鎖你的球場人格<br>看看你的靈魂，最像哪位 NBA 巨星！</p><div class="chips"><span class="chip">🏀 10 道趣味題</span><span class="chip">⚡ 約 90 秒</span><span class="chip">✨ 專屬人設海報</span></div></div>
+ <div class="panel"><h2>準備好上場了嗎？</h2><p class="sub">不用懂很多籃球術語，憑第一直覺選就好。測出你是掌控全場的領袖、關鍵時刻的殺手，還是天馬行空的創意派！</p>
+  <div class="introline"><div class="introicon">🎯</div><div><strong>沒有標準答案</strong><small>每個選擇都會累積你的球星人格特質</small></div></div>
+  <div class="introline"><div class="introicon">🃏</div><div><strong>解鎖專屬球星</strong><small>完成後生成結果卡，可以分享給朋友</small></div></div>
+  <button class="btn full" id="start">開始測試 →</button><p class="notice">本測試為娛樂向人格配對，球星描述為創意人設，與球員本人或其所屬聯盟無關。</p>
+ </div>
+</section>
+<section id="quiz" class="panel hidden">
+ <div class="progressrow"><span id="progressText">第 1 / 10 題</span><span id="progressPct">10%</span></div><div class="bar"><span id="progressBar"></span></div>
+ <div class="qnum" id="qnum">QUESTION 01</div><div class="question" id="question"></div><div class="options" id="options"></div>
+ <div class="actions"><button class="btn secondary" id="prev">上一題</button><button class="btn" id="next" disabled>下一題</button></div>
+</section>
+<section id="result" class="panel hidden result">
+ <div class="eyebrow">YOUR BASKETBALL PERSONA</div><h2>你的球星人格已解鎖！</h2>
+ <div class="resultcard" id="poster"><div class="result-kicker">COURT PERSONA · PLAYER CARD</div><div class="avatar" id="avatar">🏀</div><div class="playername" id="playerName">Stephen Curry</div><div class="archetype" id="archetype">三分雨・空間魔術師</div><p class="quote" id="quote"></p><p class="resultdesc" id="description"></p><div class="traits" id="traits"></div></div>
+ <div class="resultbox"><strong>🏆 你的球場人格解析</strong><p id="analysis"></p></div>
+ <button class="btn full" id="download">下載我的人格海報 ↓</button><button class="btn secondary full" id="share">分享測試結果</button><button class="btn secondary full" id="again">再測一次</button>
+ <p class="notice">純屬趣味配對，並非專業心理測驗；球星描述為虛構人設化詮釋，非球員本人觀點。</p>
+</section>
+<footer class="footer">PLAY YOUR WAY · COURT PERSONA</footer>
+</main>
+<script>
+const players={
+ curry:{name:"Stephen Curry",cn:"史蒂芬・柯瑞",emoji:"🎯",type:"三分雨・空間魔術師",quote:"「把不可能的出手，變成你的日常。」",desc:"你擅長用創意打破限制，越是看似不可能的局面，越能激發你的靈感。你不一定最強壯，但總能找到自己的節奏，讓全場跟著你的節拍走。",traits:["創造力爆棚","樂觀感染力","關鍵時刻敢出手"],analysis:"你是氣氛與節奏的點火器。你相信機會是創造出來的，遇到難題時不會只走安全路線，而是用靈活思考找到突破口。記得保持自信，也別忘了讓隊友一起發光。"},
+ lebron:{name:"LeBron James",cn:"勒布朗・詹姆斯",emoji:"👑",type:"全能領袖・球場指揮官",quote:"「看得比別人遠，扛得比別人多。」",desc:"你有強烈的責任感與大局觀，習慣先看整體再做決定。遇到混亂時，你會自然站出來整合大家，讓每個人都知道下一步該怎麼走。",traits:["領導力強","大局觀","可靠有擔當"],analysis:"你像球隊的核心引擎，能把不同的人和資源串在一起。你重視承諾，也願意為重要的人扛起責任。偶爾放下「我來就好」，讓別人也有表現的空間。"},
+ kobe:{name:"Kobe Bryant",cn:"柯比・布萊恩",emoji:"🐍",type:"曼巴精神・極致挑戰者",quote:"「你想要的結果，藏在日復一日的投入裡。」",desc:"你對自己有要求，不喜歡敷衍了事。目標一旦確定，就會反覆打磨細節，直到做到心中的標準。你相信努力能把天賦變成真正的實力。",traits:["自律堅定","好勝心","追求極致"],analysis:"你是標準很高的行動派，越有挑戰越能燃起鬥志。你不怕從零開始，也願意為進步付出時間。別讓完美主義困住自己，享受過程也是實力的一部分。"},
+ durant:{name:"Kevin Durant",cn:"凱文・杜蘭特",emoji:"🗡️",type:"無解得分手・冷靜終結者",quote:"「不必大聲宣告，實力自然會說話。」",desc:"你看起來低調，內心卻很有主見。你擅長專注在自己真正擅長的事，不喜歡被外界聲音干擾，總能在關鍵時刻交出穩定表現。",traits:["冷靜沉著","獨立思考","高效率"],analysis:"你不是靠聲量證明自己的人。你重視效率和專業，會把精力放在真正重要的目標上。適時表達自己的想法，能讓身邊的人更了解你的優勢。"},
+ luka:{name:"Luka Dončić",cn:"盧卡・唐西奇",emoji:"🎮",type:"節奏大師・鬼才控場者",quote:"「比起跑得快，我更懂得讓比賽照我的節奏走。」",desc:"你反應靈活，腦中總有各種新點子。面對壓力時，你不一定硬碰硬，而是擅長觀察、等待，再用出其不意的方式解決問題。",traits:["鬼點子多","擅長觀察","幽默感"],analysis:"你有自己的步調，不容易被別人帶著走。你善於讀懂局勢，也懂得用幽默化解緊張。當靈感很多時，記得挑一個最重要的方向全力執行。"},
+ jokic:{name:"Nikola Jokić",cn:"尼古拉・約基奇",emoji:"🧠",type:"球場大腦・團隊策動者",quote:"「最好的答案，有時是讓身邊的人變得更好。」",desc:"你不愛出風頭，卻常常是團隊裡最關鍵的那個人。你重視合作，能看見別人忽略的細節，總能找到讓整件事更順暢的方法。",traits:["高情商","團隊至上","洞察力"],analysis:"你是低調但不可或缺的智慧型隊友。你不急著搶鏡，更在意事情能不能一起做好。記得偶爾也讓大家看見你的付出，不必總把功勞留給別人。"},
+ kyrie:{name:"Kyrie Irving",cn:"凱里・厄文",emoji:"🪄",type:"華麗魔術師・自由創作者",quote:"「規則可以參考，風格由我自己定義。」",desc:"你有鮮明的個人風格，不喜歡被框架限制。你重視感受與自由，擅長用獨特視角看事情，常常能提出讓人眼睛一亮的做法。",traits:["想像力豐富","風格鮮明","勇於不同"],analysis:"你是創意十足的自由派，不會為了迎合所有人而失去特色。你的魅力來自真誠和獨特。把天馬行空的想法落實成計畫，就能讓才華更有力量。"},
+ giannis:{name:"Giannis Antetokounmpo",cn:"揚尼斯・安戴托昆波",emoji:"💪",type:"禁區猛獸・逆襲行動派",quote:"「一步一步來，沒有人能替你走完這段路。」",desc:"你行動力十足，遇到困難不太會抱怨，而是先想辦法往前。你重視身邊的人，也願意為了目標持續成長，是越挫越勇的類型。",traits:["韌性十足","熱血直接","成長型思維"],analysis:"你是靠行動累積成果的人。你不怕辛苦，反而會把挫折當成升級機會。別忘了適時休息、欣賞已經走過的路，你的努力值得被看見。"}
+};
+const qs=[
+ ["如果最後一球交到你手上，你會？",[["curry","kobe"],["lebron","jokic"],["durant","kyrie"],["giannis","luka"]],["果斷出手，享受關鍵時刻","先觀察隊友位置，選最好的解法","保持冷靜，用最穩的方式終結","靠爆發力突破，直接衝向籃框"]],
+ ["朋友遇到麻煩，你通常會？",[["lebron","jokic"],["giannis","kobe"],["curry","luka"],["durant","kyrie"]],["先統整狀況，幫大家想辦法","直接陪他行動，陪他撐過去","講點好笑的，幫他換個心情","給他空間和實際建議"]],
+ ["你最想擁有哪種超能力？",[["curry","kyrie"],["lebron","jokic"],["durant","kobe"],["giannis","luka"]],["創意無限，總能找到新解法","看透全局，預判每一步","專注到極致，做什麼都很強","體力無限，遇到挑戰越戰越勇"]],
+ ["團隊合作時，你最常扮演？",[["curry","giannis"],["lebron","kobe"],["jokic","luka"],["durant","kyrie"]],["帶動氣氛，讓大家敢於嘗試","主動扛責任，帶大家往目標前進","觀察每個人的優勢，串起合作","做好自己的部分，不搶風頭"]],
+ ["遇到不熟悉的新挑戰，你會？",[["kobe","giannis"],["luka","kyrie"],["lebron","jokic"],["curry","durant"]],["先訂目標，靠練習一步步突破","先試試不同方法，找出有趣的路線","分析規則和資源，再開始行動","保持冷靜，從自己擅長的地方切入"]],
+ ["哪句話最像你的座右銘？",[["kobe","durant"],["curry","kyrie"],["lebron","jokic"],["giannis","luka"]],["把每件事做到最好","做自己，別讓框架限制想像","一起變好，比一個人贏更重要","跌倒沒關係，重要的是繼續前進"]],
+ ["朋友最可能怎麼形容你？",[["curry","luka"],["lebron","giannis"],["jokic","durant"],["kobe","kyrie"]],["有趣、有活力，常常帶來驚喜","可靠、有肩膀，遇事找得到你","冷靜、有想法，不太隨波逐流","有個性、有原則，不輕易妥協"]],
+ ["如果你是一支球隊的主場風格，你會選？",[["curry","kyrie"],["lebron","jokic"],["kobe","durant"],["giannis","luka"]],["節奏快速，三分球雨下不停","攻守平衡，每個人都能參與","關鍵時刻穩住，靠實力取勝","充滿能量，從頭到尾全力衝刺"]],
+ ["面對壓力，你最常怎麼做？",[["durant","jokic"],["kobe","giannis"],["luka","kyrie"],["curry","lebron"]],["先沉澱自己，專注眼前的事","把壓力變成動力，越難越想挑戰","換個角度思考，找意想不到的出口","相信團隊和自己，帶著大家一起面對"]],
+ ["你最希望別人記住你的哪一面？",[["lebron","jokic"],["kobe","durant"],["curry","luka"],["kyrie","giannis"]],["值得信賴，總能讓團隊更好","實力堅強，對目標始終認真","有自己的風格，帶來歡樂和靈感","勇敢真誠，永遠不放棄成長"]]
+];
+const $=id=>document.getElementById(id);let answers=Array(10).fill(-1),idx=0,current=null;
+function show(id){["home","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"})}
+function render(){let q=qs[idx];$("qnum").textContent="QUESTION "+String(idx+1).padStart(2,"0");$("question").textContent=q[0];$("options").innerHTML="";q[2].forEach((t,i)=>{let b=document.createElement("button");b.className="option"+(answers[idx]===i?" selected":"");let dot=document.createElement("span");dot.className="dot";dot.textContent=String.fromCharCode(65+i);let label=document.createElement("span");label.textContent=t;b.append(dot,label);b.onclick=()=>{answers[idx]=i;render()};$("options").append(b)});$("progressText").textContent="第 "+(idx+1)+" / 10 題";$("progressPct").textContent=((idx+1)*10)+"%";$("progressBar").style.width=((idx+1)*10)+"%";$("prev").disabled=idx===0;$("next").disabled=answers[idx]===-1;$("next").textContent=idx===9?"揭曉我的球星人格":"下一題"}
+function finish(){let score={curry:0,lebron:0,kobe:0,durant:0,luka:0,jokic:0,kyrie:0,giannis:0};answers.forEach((a,i)=>qs[i][1][a].forEach(k=>score[k]++));let order=Object.keys(score).sort((a,b)=>score[b]-score[a]);current=players[order[0]];$("avatar").textContent=current.emoji;$("playerName").textContent=current.cn;$("archetype").textContent=current.type;$("quote").textContent=current.quote;$("description").textContent=current.desc;$("analysis").textContent=current.analysis;$("traits").innerHTML="";current.traits.forEach(t=>{let s=document.createElement("span");s.className="trait";s.textContent=t;$("traits").append(s)});show("result")}
+$("start").onclick=()=>{answers=Array(10).fill(-1);idx=0;render();show("quiz")};$("prev").onclick=()=>{if(idx>0){idx--;render()}};$("next").onclick=()=>{if(answers[idx]<0)return;if(idx<9){idx++;render()}else finish()};$("again").onclick=()=>{answers=Array(10).fill(-1);idx=0;show("home")};
+function posterCanvas(){let c=document.createElement("canvas");c.width=1080;c.height=1350;let x=c.getContext("2d"),g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,"#263b58");g.addColorStop(1,"#0c1422");x.fillStyle=g;x.fillRect(0,0,1080,1350);x.strokeStyle="#ffffff18";x.lineWidth=3;for(let r=120;r<800;r+=80){x.beginPath();x.arc(960,100,r,0,Math.PI*2);x.stroke()}x.fillStyle="#ff9d42";x.font="bold 34px sans-serif";x.textAlign="center";x.fillText("COURT PERSONA · PLAYER CARD",540,120);x.font="150px sans-serif";x.fillText(current.emoji,540,360);x.fillStyle="#fff";x.font="bold 76px sans-serif";x.fillText(current.cn,540,500);x.fillStyle="#ffd18b";x.font="bold 38px sans-serif";x.fillText(current.type,540,575);x.fillStyle="#e5edf7";x.font="36px sans-serif";wrapText(x,current.quote,540,700,850,58);x.fillStyle="#c5d0df";x.font="30px sans-serif";wrapText(x,current.desc,540,850,820,54);x.fillStyle="#ffd18b";x.font="bold 28px sans-serif";x.fillText(current.traits.join("  ·  "),540,1110);x.fillStyle="#9eacc0";x.font="22px sans-serif";x.fillText("娛樂向趣味測驗｜球星描述為創意人設，非本人觀點",540,1240);x.fillStyle="#ff9d42";x.fillText("PLAY YOUR WAY 🏀",540,1300);return c}
+function wrapText(ctx,str,cx,y,maxWidth,lineHeight){let words=Array.from(str),line="";for(let n=0;n<words.length;n++){let test=line+words[n];if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,cx,y);line=words[n];y+=lineHeight}else line=test}if(line)ctx.fillText(line,cx,y)}
+$("download").onclick=()=>{if(!current)return;let a=document.createElement("a");a.download="我的籃球明星人格.png";a.href=posterCanvas().toDataURL("image/png");a.click()};
+$("share").onclick=async()=>{let text="我的籃球明星人格是「"+current.cn+"」！"+current.type+"。你是哪位球星？快來測測看！";try{if(navigator.share)await navigator.share({title:"我的籃球明星人格",text});else if(navigator.clipboard){await navigator.clipboard.writeText(text);$("share").textContent="已複製分享文案！"}else prompt("複製分享文案",text)}catch(e){}};
+</script></body></html>
