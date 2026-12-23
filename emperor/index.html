@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#211714"><title>朕的一日｜深宫帝王录</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17110f;color:#f6ead5;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",serif}.bg{min-height:100vh;background:linear-gradient(180deg,#160f0dd9,#160f0df2),radial-gradient(ellipse at 50% 0,#81552c 0,transparent 55%)}main{max-width:760px;margin:auto;padding:22px 16px 50px}header{text-align:center;padding:25px 0 20px}.eyebrow{font-size:12px;letter-spacing:5px;color:#d9b66e}h1{font-size:clamp(34px,8vw,54px);letter-spacing:9px;margin:12px 0;text-shadow:0 5px 20px #000}header p{color:#c8b99f;font-size:13px;letter-spacing:2px}.panel{background:#241b18ed;border:1px solid #a9824c88;border-radius:15px;padding:22px;box-shadow:0 20px 60px #0008;margin:14px 0}.tags{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}.tag{border:1px solid #9f7a45;color:#dfc184;border-radius:30px;padding:5px 11px;font-size:11px}h2{color:#f0d18e;font-size:23px;margin:18px 0 12px}.story{white-space:pre-line;line-height:2;font-size:16px;color:#eee1cd}.btn,.choice{width:100%;border:1px solid #b18b50;border-radius:9px;background:linear-gradient(135deg,#4b3323,#2c211b);color:#f7e6c3;padding:14px 16px;font:inherit;cursor:pointer;text-align:left;margin-top:10px}.btn{text-align:center;background:linear-gradient(135deg,#8b6335,#594027);font-weight:700}.choice:hover,.btn:hover{filter:brightness(1.2)}.meta{display:flex;justify-content:space-between;color:#d9b66e;font-size:12px;border-bottom:1px solid #a9824c55;padding-bottom:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}.stat{text-align:center;background:#ffffff0a;border:1px solid #ffffff17;border-radius:8px;padding:10px;color:#c8b99f;font-size:12px}.stat b{display:block;color:#f0d18e;font-size:19px;margin-top:4px}.center{text-align:center}.hide{display:none}.foot{text-align:center;color:#a9987c;font-size:11px;margin-top:22px}
+</style></head><body><div class="bg"><main>
+<header><div class="eyebrow">沉浸式互动影游 · 多结局剧情</div><h1>朕的一日</h1><p>深宫帝王录 · 一朝天子，一日乾坤</p></header>
+<section id="intro" class="panel center"><div class="tags"><span class="tag">架空历史</span><span class="tag">宫廷权谋</span><span class="tag">多结局</span></div><h2>陛下，该醒了。</h2><p class="story">你将成为大晟王朝的皇帝。从晨起上朝，到夜宴落幕，你必须处理边关战事、朝堂争斗、百姓灾情与宫廷秘闻。每一次选择，都将影响王朝与你的命运。</p><button class="btn" onclick="begin()">开始体验</button></section>
+<section id="game" class="panel hide"><div class="meta"><span id="time"></span><span id="chapter"></span></div><h2 id="title"></h2><div id="story" class="story"></div><div id="choices"></div><div class="stats"><div class="stat">朝臣信任<b id="loyalty">50</b></div><div class="stat">百姓民心<b id="people">50</b></div><div class="stat">国库充盈<b id="treasury">50</b></div></div></section>
+<section id="end" class="panel center hide"></section><div class="foot">虚构剧情，仅供娱乐。江山如棋，落子无悔。</div>
+</main></div>
+<script>
+const scenes=[
+["卯时 · 05:00","第一幕 · 晨起","金殿未开，风声先至","天还未亮，太监总管便跪在寝殿外。\n\n“陛下，北境八百里加急；皇后也在凤仪宫等候，说有要事求见。”\n\n你披上龙袍，新的一天开始了。",[
+["先召边关信使，军情为重",[4,1,-2]],["先去凤仪宫，听皇后所言",[0,1,0]],["传御膳房备膳，稍后再议",[-2,-1,-1]]]],
+["辰时 · 08:00","第二幕 · 早朝","北境烽烟","信使满身尘土，呈上奏报：北境数城遭袭，守将请求增兵与粮草。兵部主张立即出兵，户部却称国库吃紧。满朝文武等着你裁决。",[
+["即刻调兵，拨款支援边关",[5,3,-12]],["派使臣议和，同时整顿边防",[2,2,-3]],["斥责守将失职，暂不增援",[-8,-8,3]]]],
+["辰时 · 09:00","第二幕 · 凤仪宫","皇后的密信","皇后屏退左右，递来一封密信。信中称丞相一党私下结交边将，似有结党之嫌。她没有证据，只提醒你：今日早朝，丞相会提出一项重要人事任命。",[
+["暗中调查，不打草惊蛇",[3,1,0]],["立即召丞相对质",[-3,1,0]],["相信皇后，准备削弱丞相势力",[-5,0,0]]]],
+["午时 · 11:00","第三幕 · 权衡","丞相的请托","丞相举荐自己的门生担任户部侍郎。此人才华出众，却与丞相关系密切。御史大夫当殿反对，双方争执不下。",[
+["任人唯贤，准其上任",[3,1,1]],["交由吏部复核履历，择日再议",[2,2,0]],["当众驳回，警告丞相收敛势力",[-6,2,0]]]],
+["未时 · 13:00","第四幕 · 民生","一纸灾情奏报","江南连日暴雨，数县田地被淹。地方官请求开仓赈灾，但有人密报当地粮仓账目不清，恐有官员侵吞。百姓正在等待你的旨意。",[
+["立即开仓赈灾，派钦差查账",[2,10,-10]],["先核查账目，确认后再拨粮",[1,-3,-2]],["命地方自行筹粮，朝廷暂不介入",[-2,-10,2]]]],
+["申时 · 16:00","第五幕 · 宫闱","御花园的相遇","年轻的皇弟在亭中等候。他低声说，近来有人向他递来密信，暗示只要他愿意，便有人支持他争夺储位。",[
+["让皇弟交出密信，彻查幕后之人",[3,1,0]],["安抚皇弟，暂且不动声色",[1,2,0]],["将此事公开，借机震慑宗室",[-4,-1,0]]]],
+["戌时 · 19:00","第六幕 · 夜宴","灯火下的最后一道选择","夜宴正酣，贴身太监悄悄递来纸条：有人掌握丞相私通边将的证据，愿今夜面圣。你看着殿中众人，知道这将决定王朝的走向。",[
+["秘密召见证人，查明真相",[3,2,0]],["今夜不谈政事，明日再查",[0,0,0]],["立刻下旨逮捕丞相",[-8,1,0]]]]
+];
+let i=0,s={loyalty:50,people:50,treasury:50},log=[];
+function begin(){s={loyalty:50,people:50,treasury:50};i=0;log=[];$("intro").classList.add("hide");$("end").classList.add("hide");$("game").classList.remove("hide");render()}
+function $(id){return document.getElementById(id)}
+function render(){let a=scenes[i];$("time").textContent=a[0];$("chapter").textContent=a[1];$("title").textContent=a[2];$("story").textContent=a[3];$("choices").innerHTML="";a[4].forEach((c,n)=>{let b=document.createElement("button");b.className="choice";b.textContent="选项 "+(n+1)+"　"+c[0];b.onclick=()=>pick(n);$("choices").appendChild(b)});$("loyalty").textContent=s.loyalty;$("people").textContent=s.people;$("treasury").textContent=s.treasury}
+function pick(n){let c=scenes[i][4][n];log.push(c[0]);["loyalty","people","treasury"].forEach((k,j)=>s[k]=Math.max(0,Math.min(100,s[k]+c[1][j])));i++;if(i<scenes.length)render();else finish()}
+function finish(){ $("game").classList.add("hide");let name,desc;if(s.people>=70&&s.loyalty>=55){name="千古仁君";desc="你重视百姓，也懂得平衡朝局。史官称你宽仁有度，王朝在你的治理下渐渐安定。"}else if(s.loyalty<35){name="孤家寡人";desc="你以雷霆手段压服群臣，却也让朝堂人人自危。龙椅依旧冰冷，真正愿意为你效力的人越来越少。"}else if(s.treasury<25){name="倾国之主";desc="你做出了许多慷慨的决定，但国库已难以支撑。接下来必须面对财政与民生的双重考验。"}else if(s.loyalty+s.people+s.treasury>=165){name="中兴之君";desc="你在权衡中稳住朝局。没有一日能解决所有问题，但王朝的未来终于有了转机。"}else{name="平庸守成之主";desc="这一天终于过去。你没有犯下致命错误，也没有创造惊天功业。明日仍有无数奏折等候。"}$("end").classList.remove("hide");$("end").innerHTML='<div class="eyebrow">一日终了 · 史书落笔</div><h2>'+name+'</h2><p class="story">'+desc+'</p><div class="stats"><div class="stat">朝臣信任<b>'+s.loyalty+'</b></div><div class="stat">百姓民心<b>'+s.people+'</b></div><div class="stat">国库充盈<b>'+s.treasury+'</b></div></div><h2>今日帝王手记</h2><p class="story" style="text-align:left">'+log.map((x,j)=>(j+1)+"．"+x).join("<br>")+'</p><button class="btn" onclick="begin()">重新登基，再体验一日</button>'}
+</script></body></html>
