@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f0e7">
+<title>今日能量色穿搭指南</title>
+<style>
+:root{--ink:#332d2a;--muted:#81776f;--paper:#f7f3ea;--line:#d8cfc1;--plum:#806b7d}
+*{box-sizing:border-box}body{margin:0;background:#e8e1d8;color:var(--ink);font-family:"Noto Serif SC","Songti SC",STSong,serif}
+.page{width:min(100%,760px);min-height:100vh;margin:auto;background:var(--paper);overflow:hidden;position:relative;padding:28px clamp(20px,5vw,48px) 32px}
+.glow{position:absolute;right:-100px;top:-125px;width:430px;height:330px;border-radius:48%;background:radial-gradient(ellipse at 35% 55%,#ded0df 0,#e9e0e9 42%,#f7f3ea 72%);filter:blur(3px);opacity:.9;pointer-events:none}
+header,.date-row,.palette,.bottom,.note{position:relative}
+.kicker{font:11px/1.7 Georgia,serif;letter-spacing:3px;color:#7e7078;margin-top:7px}
+h1{font-size:clamp(34px,7vw,54px);line-height:1.18;letter-spacing:2px;margin:8px 0 2px;font-weight:600}
+.sub{font:11px Georgia,serif;letter-spacing:2.4px;color:#887d76}
+.date-row{display:flex;align-items:center;gap:18px;margin:22px 0 20px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.date{font:clamp(58px,13vw,92px)/.95 Georgia,serif;letter-spacing:-3px;color:#786474}
+.date-meta{border-left:1px solid #bdb2a8;padding-left:17px;font-size:14px;line-height:1.8;color:#625a54}
+.date-meta strong{font-size:20px;color:#332d2a;font-weight:600}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#8a7b80;margin:18px 0 12px}
+.palette{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.color-card{padding:15px 10px 14px;text-align:center;min-width:0;border:1px solid #e8dfd4;background:#f1eae2;border-radius:3px}
+.color-card:nth-child(2){background:#edf0e8}.color-card:nth-child(3){background:#eee9ef}
+.color-card h2{font-size:20px;margin:0 0 3px}.en{font:10px Georgia,serif;letter-spacing:1.3px;color:#857a72}
+.swatch{width:100%;height:72px;border-radius:2px;margin:13px 0 10px;box-shadow:inset 0 0 0 1px #0000000d}
+.color-name{font-size:15px;font-weight:600}.hex{font:10px Georgia,serif;color:#897e76;margin-top:4px}
+.tip{font-size:12px;line-height:1.75;color:#6e655f;margin:9px 0 0;text-align:left}
+.scene{margin:22px 0 0;padding:16px 18px;background:#eee7df;border-left:3px solid #9a8494}
+.scene-label{font-size:11px;letter-spacing:2px;color:#887780}.scene p{font-size:16px;line-height:1.7;margin:6px 0 0}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
+.bottom h3{font-size:20px;margin:0 0 8px}.bottom p{font-size:12px;line-height:1.8;color:#746a63;margin:0}
+.pill{display:inline-block;border:1px solid #bcaeb8;border-radius:20px;padding:5px 10px;margin:3px 4px 3px 0;font-size:11px;color:#716071}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+button{border:0;border-radius:30px;padding:12px 17px;background:#796779;color:#fff;font:14px inherit;cursor:pointer}
+button.secondary{background:transparent;color:#6c5e68;border:1px solid #b9aeb7}
+.note{text-align:center;font-size:11px;letter-spacing:1px;color:#968b82;margin-top:20px}
+@media(max-width:480px){.page{padding:23px 17px 28px}.palette{gap:6px}.color-card{padding:12px 7px}.color-card h2{font-size:18px}.swatch{height:60px}.tip{font-size:11px}.bottom{gap:12px}.bottom h3{font-size:18px}.date-meta{font-size:12px}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="glow"></div>
+<header>
+<div class="kicker">DAILY COLOR · MOOD · STYLE</div>
+<h1>今日能量色<br>穿搭指南</h1>
+<div class="sub">OUTFIT INSPIRATION · ENERGY AESTHETICS</div>
+</header>
+<section class="date-row">
+<div class="date" id="date">12.23</div>
+<div class="date-meta"><div id="fullDate">2026年 · 十二月 · 星期三</div><strong id="theme">给日常一点轻盈感</strong><div>穿搭灵感 · 能量美学 · 今日灵感</div></div>
+</section>
+<div class="eyebrow">TODAY'S COLOR PALETTE / 今日主色</div>
+<section class="palette" id="palette"></section>
+<section class="scene">
+<div class="scene-label">TODAY'S LITTLE INSPIRATION · 今日灵感</div>
+<p id="advice"></p>
+</section>
+<section class="bottom">
+<div><h3>今日穿搭关键词</h3><div id="keywords"></div><p>从衣橱里挑一件喜欢的颜色，让出门这件事变得更轻松。</p></div>
+<div><h3>能量美学</h3><p>颜色是表达心情的一种方式。选一抹让自己舒服的色彩，保持自在、自信的节奏。</p></div>
+</section>
+<div class="actions">
+<button id="checkin">穿了这个颜色来打卡</button>
+<button class="secondary" id="share">转发给明天要出门的朋友</button>
+</div>
+<div class="note">A LITTLE COLOR, A LITTLE GOOD MOOD.</div>
+</main>
+<script>
+const days=[
+{theme:"轻盈开启新的一周",colors:[["雾蓝","#A9BBC8","清爽、安静"],["奶油白","#F0E9DC","干净、松弛"],["浅灰绿","#AAB7A2","柔和、自然"]],advice:"需要慢慢进入状态的日子，试试雾蓝或奶油白；用浅灰绿做一点层次，清爽又不费力。",keys:["清爽感","低饱和","轻层次"]},
+{theme:"把节奏调得刚刚好",colors:[["燕麦色","#C9B69D","温和、耐看"],["灰粉","#C9AEB4","柔软、亲和"],["可可棕","#80675B","沉稳、温暖"]],advice:"行程比较满的一天，可以用燕麦色打底，搭配灰粉或可可棕，让整体看起来温和又有重点。",keys:["温柔感","大地色","舒适度"]},
+{theme:"给思路留一点空间",colors:[["灰绿","#A5B19C","平和、清新"],["米白","#EEE8DC","简洁、明亮"],["雾紫","#B9A9BF","细腻、特别"]],advice:"需要专注的周三，试试雾蓝或灰绿；如果想让造型更柔和，可以加入一点米白。",keys:["专注感","自然色","简约"]},
+{theme:"自信表达自己的风格",colors:[["酒红","#87515A","有分寸的亮点"],["深海蓝","#465D70","利落、冷静"],["浅卡其","#C7B99E","松弛、百搭"]],advice:"有见面、汇报或需要表达的安排时，用深海蓝建立利落感，再用酒红点亮细节。",keys:["存在感","利落感","小面积点缀"]},
+{theme:"轻松一点，也很有型",colors:[["奶杏色","#E6CDB2","柔和、温暖"],["鼠尾草绿","#A6B49E","舒展、自然"],["浅牛仔蓝","#9EB5C7","自在、清爽"]],advice:"休闲出门或和朋友见面，奶杏色搭配浅牛仔蓝很轻松；想更特别一点，就选鼠尾草绿。",keys:["松弛感","自然系","日常友好"]},
+{theme:"让周末更有新鲜感",colors:[["淡柠黄","#E8D58D","明快、轻巧"],["浅薰衣草","#C4B6CF","浪漫、柔和"],["象牙白","#F1EBDD","清透、简洁"]],advice:"周末想换个心情，可以用淡柠黄做小面积点缀，搭配象牙白；浅薰衣草也很适合拍照出门。",keys:["轻快感","柔和撞色","拍照友好"]},
+{theme:"慢下来，照顾自己的节奏",colors:[["燕麦奶","#D8C7AE","安定、温柔"],["雾灰蓝","#AAB8C4","平静、清透"],["茶棕","#927767","温暖、沉静"]],advice:"适合散步、阅读或简单出门的一天，选燕麦奶或雾灰蓝，穿得舒服自在就很好。",keys:["舒适感","低饱和","松弛日常"]}
+];
+const now=new Date(),day=now.getDay(),data=days[day];
+const pad=n=>String(n).padStart(2,"0");
+document.getElementById("date").textContent=pad(now.getMonth()+1)+"."+pad(now.getDate());
+document.getElementById("fullDate").textContent=now.getFullYear()+"年 · "+(now.getMonth()+1)+"月 · 星期"+("日一二三四五六"[day]);
+document.getElementById("theme").textContent=data.theme;
+document.getElementById("advice").textContent=data.advice;
+document.getElementById("keywords").innerHTML=data.keys.map(x=>'<span class="pill">'+x+'</span>').join("");
+document.getElementById("palette").innerHTML=data.colors.map((c,i)=>'<article class="color-card"><h2>'+["主色推荐","搭配颜色","点缀灵感"][i]+'</h2><div class="en">'+["MAIN COLOR","PAIRING COLOR","ACCENT COLOR"][i]+'</div><div class="swatch" style="background:'+c[1]+'"></div><div class="color-name">'+c[0]+'</div><div class="hex">'+c[1]+'</div><p class="tip">'+c[2]+'</p></article>').join("");
+document.getElementById("checkin").addEventListener("click",()=>{const b=document.getElementById("checkin");b.textContent="打卡成功 · 今天也好好穿搭";});
+document.getElementById("share").addEventListener("click",async()=>{const text="今日能量色穿搭指南："+data.colors.map(c=>c[0]).join("、")+"。"+data.advice+"\n"+location.href;if(navigator.share){try{await navigator.share({title:"今日能量色穿搭指南",text,url:location.href})}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(text);alert("分享文案已复制，发给明天要出门的朋友吧！")}else{prompt("复制下面内容分享给朋友：",text)}});
+</script>
+</body></html>
